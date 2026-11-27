@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lan="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<title>Portfolio Maker</title>
+		<link rel="stylesheet" href="style.css">
+		<script src="script.js" defer></script>
+	</head>
+
+	<body>
+		<div id ="portGenrator">
+			<header class="heading">
+				<h1>Portfolio Maker</h1>
+				<h3>Here you can make your own portfolio.</h3>
+			</header>
+	
+			<button id="btn-add-Portfolio">Add portfolio</button>
+		
+			<main></main>
+		</div>
+		
+		<!-- ----------- Portfolio ----------- -->
+		
+		<div id ="portfolio">
+			<header class = "heading">
+				<h1 id = "usrName" class="heading-style"></h1>
+				<nav>
+					<a href="#about">About</a>
+					<a href="#skills">Skills</a>
+					<a href="#projects">Projects</a>
+				</nav>
+			</header>
+
+			<button id ="btnGenPage">Back to main Page</button>
+
+				<div class="container">
+					<section class="card" id="about">
+						<h2 class="heading-style">About me</h2>
+
+						<img src="my_photo.jpg" alt="AbdusSalam Photo">
+
+							<p id = "usrAbout"></p>
+
+							<button id="btntheme">Toggle Theme</button>
+						</section>
+
+					<section class="card" id="skills">
+						<h2 class="heading-style">My Skills</h2>
+						<p>Right now I know......</p>
+
+						<ol id="usrSkills"></ol>
+					</section>
+
+					<section id = "projects" class="card">
+						<h2 class="heading-style">My Projects</h2>
+						<div id = "usrProjects" class="div-all-projects"></div>
+					</section>
+				</div>
+
+			<footer>
+				<p id = "usrCopyRight" >&copy; </p>
+			</footer>
+		</div>
+	</body>
+</html>

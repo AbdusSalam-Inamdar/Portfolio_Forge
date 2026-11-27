@@ -1,0 +1,185 @@
+:root{
+	--primary: LightBlue;
+	--accent: #2c3e7a;
+	--card-bg: white;
+}
+
+body {
+    background-color: lightblue;
+    font-size: 16px;
+}
+
+.heading{
+    background-color: lightgreen;
+    color: brown;
+    font-weight: bold;
+    border: 2px dashed green;
+    border-radius: 30px;
+    padding: 10px; 
+    margin: 10px auto;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 2px solid grey;
+    border-radius: 10px;
+    margin: 10px 20px;
+    padding: 10px 15px;
+	display: flex;
+	flex-direction: column;
+}
+
+div {
+    margin-top: 10px;
+}
+
+.inptFields{
+    border-radius: 3px;
+	margin: 2px 1px 2px 0;
+}
+
+button{
+    background-color: lightgreen;
+    border: 2px solid black;
+    border-radius: 7px;
+	margin-top: 10px;
+	margin-left: 0;
+	width: 100px;
+	height: 30px;
+}
+
+article{
+	display: flex;
+	flex-direction: column;
+}
+
+@media (min-width: 600px){
+	.div-all-projects{
+		display: grid;
+		grid-template-columns: repeat(2,1fr);
+	}
+	
+	.inptFields{
+		margin: 2px 30px 2px 0;
+	}
+
+	.container{
+		max-width : 800px;
+		margin : 0 auto;
+		padding: 0 30px;
+	}
+
+	nav{
+		display: flex;
+		gap: 40px;
+	}
+}
+
+#lnkPort{
+    width: 200px;
+    height: 30px;
+	border: 2px solid black;
+    border-radius: 7px;
+    background-color: pink;
+    margin: 0 auto;
+    font-weight: bold;
+    
+}
+
+nav a{
+	text-decoration: none;
+}
+
+haeader{
+	max-width: 800px;
+	margin: 0 auto;
+	background-color: Lightgreen;
+	padding: 30px 20px;
+	color: red;
+	margin-bottom: 30px;
+	border: 2px dashed green;
+	border-radius: 30px;
+}
+
+a:hover{
+	color: green;
+}
+
+ol{
+	margin-left: 10px;
+	line-height: 1.5;
+}
+
+footer{
+	max-width: 800px;
+	margin: 0 auto;
+	text-align: center;
+	padding: 10px;
+	background-color: lightpink;
+	border-top: 5px solid red;
+	border-radius: 10px;
+}
+
+.heading-style{
+	color: var(--accent);
+}
+
+form{
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	margin-top: 16px;
+}
+
+form label{
+	font-weight: bold;
+	color: brown;
+	font-size: 16px;
+}
+
+form input , form textarea , input{
+	width: 100%;
+	padding: 12px;
+	border: 2px solid #ccc;
+	border-radius: 8px;
+	font-size: 16px;
+	box-sizing: border-box;
+}
+
+form input:focus, form textarea:focus{
+	border-color: green;
+	outline: none;
+}
+
+#sndMessage {
+	background-color: lightgreen;
+	width: 100%;
+	color: brown;
+}
+
+#btntheme,
+#add-skill,
+form button
+ {
+    display: block;
+    margin: 10px auto;
+    border: none;
+    background-color: lightpink;
+    color: darkcyan;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+form button[type="submit"]:hover{
+	background-color: Green;
+	color: white;
+}
+
+img{
+	max-width: 100%;
+	border: 3px solid blue;
+	border-radius: 30px;
+}
