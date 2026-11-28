@@ -4,22 +4,6 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 //----------------------------------------------
 
-//----------------------- Code for Theme change -----------------------
-const btntheme = document.getElementById("btntheme");
-let defBGColor = true;
-
-btntheme.addEventListener("click",function(){
-	if(defBGColor){
-		document.body.style.backgroundColor = "#003846";
-		defBGColor = false;
-	}
-	else{
-		document.body.style.backgroundColor = "";
-		defBGColor = true;
-	}
-});
-//----------------------------------------------
-
 //----------------------- Input Maker Function -----------------------
 function addInput(toAppend, title, plcHldr, inptOrtxt){
 	const lblPro = document.createElement("label");
@@ -48,8 +32,6 @@ function addInput(toAppend, title, plcHldr, inptOrtxt){
 }
 //----------------------------------------------
 
-
-//const divAllPro = document.getElementById("div-all-projects");
 const mainTag = document.querySelector("main");
 
 //----------------- Portfolio Add -----------------
@@ -61,11 +43,33 @@ btnAddPort.addEventListener("click", function(){
 	const secPort = document.createElement("section");
 	secPort.className = "card";
 	
-	const h3 = document.createElement("h3");
-	portNum++;
-	h3.textContent = "Portfolio " + portNum;
-	secPort.appendChild(h3);
-
+	const divPort_btn_h3 = document.createElement("div");
+		divPort_btn_h3.style.display = "grid";
+		divPort_btn_h3.style.gridTemplateColumns = "repeat(2,1fr)";
+		
+		const h3 = document.createElement("h3");
+		portNum++;
+		h3.textContent = "Portfolio " + portNum;
+		divPort_btn_h3.appendChild(h3);
+		
+		const rmvPort = document.createElement("button");
+		rmvPort.textContent = "x";
+		rmvPort.className = "rmvButtons";
+		divPort_btn_h3.appendChild(rmvPort);
+		
+		rmvPort.addEventListener("click", function(){
+			secPort.remove();
+			portNum--;
+			
+			const allPortHeading = mainTag.querySelectorAll("section h3");
+			
+			for(let i = 0 ; i < allPortHeading.length ; i++){
+				allPortHeading[i].textContent = "Portfolio " + (i+1);
+			}
+		});
+		
+		secPort.appendChild(divPort_btn_h3);
+		
 	addInput(secPort, "Name : ", "Enter your Name.....", 1);
 	addInput(secPort, "About : ", "Enter something about yourself.....", 2);
 	addInput(secPort, "Skills : ", "Enter your skills seperated by commas.....", 1);
@@ -77,22 +81,41 @@ btnAddPort.addEventListener("click", function(){
 	
 	let proNum = 0;
 	btnAddPro.addEventListener("click",function(){
-		if(proNum === 3){
-			prolimitPara.textContent = "3 Projects only per Portfolio.";
-			return;
-		}
-		const inptTitle = ["Project_Name :", "Description :", "Link :"];
+		const inptTitle = ["Name :", "Description :", "Link :"];
 		const inptPlcHldr = ["Enter Project name....", "Enter Description of the Project....", "Enter the Link of the Project..."];
-		
-		const artl = document.createElement("article");
-		artl.className = "card";
-		artl.style.marginTop = "5px";
 		
 		proNum++;
 		
+		const artl = document.createElement("article");
+		artl.className = "card";
+		artl.id = "Pro_" + proNum;
+		artl.style.marginTop = "5px";
+		
+		const divPro_btn_h3 = document.createElement("div");
+		divPro_btn_h3.style.display = "grid";
+		divPro_btn_h3.style.gridTemplateColumns = "repeat(2,1fr)";
+		
 		const h3 = document.createElement("h3");
 		h3.textContent = "Project " + proNum;
-		artl.appendChild(h3);
+		divPro_btn_h3.appendChild(h3);
+		
+		const rmvPro = document.createElement("button");
+		rmvPro.textContent = "x";
+		rmvPro.className = "rmvButtons";
+		divPro_btn_h3.appendChild(rmvPro);
+		
+		rmvPro.addEventListener("click", function(){
+			artl.remove();
+			proNum--;
+			
+			const allProHeading = divAllPro.querySelectorAll("article h3");
+			
+			for(let i = 0 ; i < allProHeading.length ; i++){
+				allProHeading[i].textContent = "Project " + (i+1);
+			}
+		});
+		
+		artl.appendChild(divPro_btn_h3);
 		
 		for(let i=0; i<inptTitle.length; i++){
 			addInput(artl, inptTitle[i], inptPlcHldr[i], 1);
@@ -103,10 +126,7 @@ btnAddPort.addEventListener("click", function(){
 	});
 //--------------------------------------------------------
 	
-	const prolimitPara = document.createElement("p");
-	prolimitPara.style.backgroundColor = "red";
-	prolimitPara.style.width = "200px";
-	secPort.appendChild(prolimitPara);
+	
 	
 	const divAllPro = document.createElement("article");
 	divAllPro.style.border = "3px solid lightblue";
@@ -136,20 +156,20 @@ btnAddPort.addEventListener("click", function(){
 		const usrProjects = document.getElementById("usrProjects");
 	
 		usrName.textContent = allFields[0].value;
-		usrCopyRight.textContent = usrCopyRight.textContent + allFields[0].value;
+		usrCopyRight.textContent = "© " + allFields[0].value;
 		usrAbout.textContent = allFields[1].value;
-
+		
+		usrSkills.innerHTML = "";
 		const allSkills = allFields[2].value.split(",").map(skill => skill.trim());
 		for(let i = 0 ; i < allSkills.length ; i++){
 			const li = document.createElement("li");
 			li.textContent = allSkills[i];
 			usrSkills.appendChild(li);
 		}
-
-		const ttlPro = allFields.length === 12 ? 3 : allFields.length === 9 ? 2 : allFields.length === 6 ? 1 : 0 ;
-
+	
+		usrProjects.innerHTML = "";
 		let proInfo = 3;
-		for(let i = 0 ; i < ttlPro ; i++){
+		for(let i = 0 ; i < divAllPro.querySelectorAll("article").length ; i++){
 		const article = document.createElement("article");
 		const h3 = document.createElement("h3");
 		const p = document.createElement("p");
@@ -170,8 +190,10 @@ btnAddPort.addEventListener("click", function(){
 		article.appendChild(a);
 
 		usrProjects.appendChild(article);
+		
+		window.scrollTo(0,0);
 	}
-	});
+});
 //----------------------------------
 	
 	mainTag.appendChild(secPort);
