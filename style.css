@@ -23,8 +23,8 @@ body {
     background-color: var(--card-bg);
     border: 2px solid grey;
     border-radius: 10px;
-    margin: 10px 20px;
-    padding: 10px 15px;
+    margin: 20px 2px;
+    padding: 10px 5px;
 	display: flex;
 	flex-direction: column;
 }
@@ -61,10 +61,20 @@ article{
 	flex-direction: column;
 }
 
+.div-all-projects{
+		display: grid;
+		grid-template-columns: 1fr;
+		border: 3px solid lightblue;
+		border-radius: 8px;
+		margin: 5px 10px;
+		padding: 10px 10px;
+	}
+
 @media (min-width: 600px){
 	.div-all-projects{
 		display: grid;
 		grid-template-columns: repeat(2,1fr);
+		margin: 10px 20px;
 	}
 	
 	.inptFields{
@@ -80,6 +90,11 @@ article{
 	nav{
 		display: flex;
 		gap: 40px;
+	}
+	
+	.card{
+		margin: 10px 20px;
+		padding: 10px 15px;
 	}
 }
 

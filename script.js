@@ -129,10 +129,6 @@ btnAddPort.addEventListener("click", function(){
 	
 	
 	const divAllPro = document.createElement("article");
-	divAllPro.style.border = "3px solid lightblue";
-	divAllPro.style.borderRadius = "8px";
-	divAllPro.style.margin = "10px 20PX";
-	divAllPro.style.paddingTop = "10px";
 	divAllPro.className = "div-all-projects";
 	secPort.appendChild(divAllPro);
 	
