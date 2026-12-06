@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function(){
 	const name = (params.get("Name") ?? "" ).trim();
 	const key = (params.get("Key") ?? "" ).trim();
 	
-	if(name. === "" || key === ""){
+	if(name === "" || key === ""){
 		document.getElementById("portfolio").hidden = true ;
 	}
 	else{
@@ -328,16 +328,18 @@ async function dbModify(payload){
 	
 }
 
-async function dbfetchData(Name, Key){
+async function dbfetchData(toSearch){
+
+    if(toSearch[0
 	
-	const safeName = String(Name).replace(/[%_\\]/g, "\\$&");
+	const safeName = String(toSearch[0]).replace(/[%_\\]/g, "\\$&");
 	
 	try{
 		const {data: result, error} = await db
 		.from("usrInfo")
 		.select("*")
 		.ilike("usrName", safeName)
-		.eq("usrPin", Key);
+		.eq("usrPin", toSearch[1]);
 		
 		if(error) throw error;
 		if(!result || result.lenght === 0){ return [];}
