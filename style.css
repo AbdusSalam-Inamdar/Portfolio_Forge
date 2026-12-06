@@ -147,20 +147,7 @@ footer{
 	color: var(--accent);
 }
 
-form{
-	display: flex;
-	flex-direction: column;
-	gap: 15px;
-	margin-top: 16px;
-}
-
-form label{
-	font-weight: bold;
-	color: brown;
-	font-size: 16px;
-}
-
-form input , form textarea , input{
+input{
 	width: 100%;
 	padding: 12px;
 	border: 2px solid #ccc;
@@ -169,40 +156,9 @@ form input , form textarea , input{
 	box-sizing: border-box;
 }
 
-form input:focus, form textarea:focus{
-	border-color: green;
-	outline: none;
-}
-
-#sndMessage {
-	background-color: lightgreen;
-	width: 100%;
-	color: brown;
-}
-
-#btntheme,
-#add-skill,
-form button
- {
-    display: block;
-    margin: 10px auto;
-    border: none;
-    background-color: lightpink;
-    color: darkcyan;
-    padding: 12px 20px;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-form button[type="submit"]:hover{
-	background-color: Green;
-	color: white;
-}
-
-img{
-	max-width: 100%;
-	border: 3px solid blue;
-	border-radius: 30px;
+#div_bck_gen{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
 }
