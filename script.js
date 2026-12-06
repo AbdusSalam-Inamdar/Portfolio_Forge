@@ -1,57 +1,16 @@
 //----------------------- Before Page Load -----------------------
-
-document.addEventListener("DOMContentLoaded", async function(){
-
-
-	document.getElementById("portGenrator").hidden = false;
-	document.getElementById("portfolio").hidden = true;
-
+document.addEventListener("DOMContentLoaded", function(){
 	const params = new URLSearchParams(window.location.search);
-	const name = (params.get("Name")??"").trim();
-	const key = (params.get("Key")??"").trim();
-
-	let  usrFound = false;
+	const name = (params.get("Name") ?? "" ).trim();
+	const key = (params.get("Key") ?? "" ).trim();
 	
-	if(name !== "" && key !== ""){
-		const usrInfo = await DBgetUsr(name, key);
-
-		if(usrInfo.length > 0){
-			const usrPro = await DBgetPro(Number(usrInfo[0].usr_id));
-
-			if(usrPro.length > 0){
-
-				usrFound = true;
-
-				const usrArr = [usrInfo[0].usrName, usrInfo[0].usrAbout, usrInfo[0].usrSkills];
-
-				let proArr = [];
-				let ttlPro = 0;
-
-				usrPro.forEach((pro) => {
-					proArr.push(pro.proName, pro.proDesc, pro.proLink);
-					ttlPro++;
-				});
-
-				load_Port(usrArr, proArr, ttlPro);
-
-				document.getElementById("portGenrator").hidden = true;
-				document.getElementById("portfolio").hidden = false;
-
-				document.getElementById("inptUsrPin").hidden = true;
-
-				return;
-			}
-		}
-	}
-
-	if(!usrFound){
+	if(name. === "" || key === ""){
 		document.getElementById("portfolio").hidden = true ;
-		document.getElementById("portGenrator").hidden = false;
+	}
+	else{
+		//const usrAndPro = await dbfetchData(name, key);
 	}
 });
-
-
-
 //----------------------------------------------
 
 //----------------------- Input Maker Function -----------------------
@@ -205,7 +164,6 @@ btnAddPort.addEventListener("click", function(){
 		
 		
 		const inptusrPin = document.getElementById("inptUsrPin");
-		inptusrPin.hidden = false;
 		inptusrPin.value = "";
 
 		const allUserFields = divUserInfo.querySelectorAll(".inptFields");
@@ -216,18 +174,58 @@ btnAddPort.addEventListener("click", function(){
 		document.getElementById("portGenrator").hidden = true;
 		document.getElementById("portfolio").hidden = false;
 
-		let UserInfo = [];
-		let UserPro = [];
+		const usrName = document.getElementById("usrName");
+		const usrCopyRight = document.getElementById("usrCopyRight");
+		const usrAbout = document.getElementById("usrAbout");
+		const usrSkills = document.getElementById("usrSkills");
+		const usrProjects = document.getElementById("usrProjects");
+	
+		usrName.textContent = allUserFields[0].value;
+		usrCopyRight.textContent = "© " + allUserFields[0].value;
+		usrAbout.textContent = allUserFields[1].value;
+		
+		usrSkills.innerHTML = "";
+		const allSkills = allUserFields[2].value.split(",").map(skill => skill.trim());
+		for(let i = 0 ; i < allSkills.length ; i++){
+			const li = document.createElement("li");
+			li.textContent = allSkills[i];
+			usrSkills.appendChild(li);
+		}
+		
+		usrProjects.innerHTML = "";
+		let proInfo = 0;
+		for(let i = 0 ; i < divAllPro.querySelectorAll("article").length ; i++){
+			const article = document.createElement("article");
+			const h3 = document.createElement("h3");
+			const p = document.createElement("p");
+			const a = document.createElement("a");
 
-		allUserFields.forEach((info) => {
-			UserInfo.push(info.value);
-		});
+			article.className = "card";
+			
+			const usrproName = allProFields[proInfo].value;
+			proInfo++;
+			const usrproDesc = allProFields[proInfo].value;
+			proInfo++;
+			const usrprolink = allProFields[proInfo].value;
+			proInfo++;
+			
+			h3.textContent = usrproName;
+			p.textContent = usrproDesc;
+			a.textContent = "Check Project";
+			a.href = usrprolink;
+			
+			usrProArry.push({
+				proName: usrproName,
+				proDesc: usrproDesc,
+				proLink: usrprolink
+			});
 
-		allProFields.forEach((info) => {
-			UserPro.push(info.value);
-		});
+			article.appendChild(h3);
+			article.appendChild(p);
+			article.appendChild(a);
 
-		load_Port(UserInfo, UserPro, divAllPro.querySelectorAll("article").length);
+			usrProjects.appendChild(article);
+		}
 
 		window.scrollTo(0,0);
 		
@@ -259,6 +257,7 @@ btnAddPort.addEventListener("click", function(){
 		
 		if(inptusrPin.value.trim() === ""){
 			alert("Please Key First!");
+			inptusrPin.Focus();
 			return;
 		}
 		
@@ -268,24 +267,24 @@ btnAddPort.addEventListener("click", function(){
 		url.searchParams.set("Name", allUserInfo[0].value.trim());
 		url.searchParams.set("Key", Number(inptusrPin.value));
 		
-		const usrId = await dbModify({
-			table: "usrInfo",
-			data: {
-				usrName: allUserInfo[0].value,
-				usrAbout: allUserInfo[1].value,
-				usrSkills: allUserInfo[2].value,
-				usrPin: Number(inptusrPin.value)
-			}
-		});
+		// const usrId = await dbModify({
+			// table: "usrInfo",
+			// data: {
+				// usrName: allUserInfo[0].value,
+				// usrAbout: allUserInfo[1].value,
+				// usrSkills: allUserInfo[2].value,
+				// usrPin: Number(inptusrPin.value)
+			// }
+		// });
 		
-		usrProArry.forEach((row) => {
-			row.usr_id = usrId;
-		});
+		// usrProArry.forEach((row) => {
+			// row.usr_id = usrId;
+		// });
 		
-		await dbModify({
-			table: "usrProject",
-			data : usrProArry
-		});
+		// await dbModify({
+			// table: "usrProject",
+			// data : usrProArry
+		// });
 		
 		inptusrPin.value = url.toString();
 		
@@ -329,8 +328,7 @@ async function dbModify(payload){
 	
 }
 
-
-async function DBgetUsr(Name, Key){
+async function dbfetchData(Name, Key){
 	
 	const safeName = String(Name).replace(/[%_\\]/g, "\\$&");
 	
@@ -342,90 +340,15 @@ async function DBgetUsr(Name, Key){
 		.eq("usrPin", Key);
 		
 		if(error) throw error;
-		if(!result || result.length === 0){ return [];}
+		if(!result || result.lenght === 0){ return [];}
 		
-		//console.log("Success get User : ", result);
+		result.forEach((data) => {
+			console.log(data);
+		});
+		
 		return result;
 		
 	}catch(err){
-		console.error("Fail get User : ", err.message);
+		console.error(`DB Error : ${err.message}`);
 	}
-}
-
-async function DBgetPro(usrId){
-
-	try{
-		const {data: result, error} = await db
-		.from("usrProject")
-		.select("*")
-		.eq("usr_id", usrId);
-		
-		if(error) throw error;
-		if(!result || result.length === 0){ return [];}
-		
-		//console.log("Success get Projects : ", result);
-		return result;
-		
-	}catch(err){
-		console.error("Fail get Project : ", err.message);
-	}
-}
-
-function load_Port(usrInfo, ProInfo, proNum){
-
-console.log("Info is the following.........", usrInfo, ProInfo);
-
-	const usrName = document.getElementById("usrName");
-		const usrCopyRight = document.getElementById("usrCopyRight");
-		const usrAbout = document.getElementById("usrAbout");
-		const usrSkills = document.getElementById("usrSkills");
-		const usrProjects = document.getElementById("usrProjects");
-	
-		usrName.textContent = usrInfo[0];
-		usrCopyRight.textContent = "© " + usrInfo[0];
-		usrAbout.textContent = usrInfo[1];
-		
-		usrSkills.innerHTML = "";
-		const allSkills = usrInfo[2].split(",").map(skill => skill.trim());
-
-		for(let i = 0 ; i < allSkills.length ; i++){
-			const li = document.createElement("li");
-			li.textContent = allSkills[i];
-			usrSkills.appendChild(li);
-		}
-		
-		usrProjects.innerHTML = "";
-		let ProIndex = 0;
-		for(let i = 0 ; i < proNum ; i++){
-			const article = document.createElement("article");
-			const h3 = document.createElement("h3");
-			const p = document.createElement("p");
-			const a = document.createElement("a");
-
-			article.className = "card";
-			
-			const usrproName = ProInfo[ProIndex];
-			ProIndex++;
-			const usrproDesc = ProInfo[ProIndex];
-			ProIndex++;
-			const usrprolink = ProInfo[ProIndex];
-			ProIndex++;
-			
-			h3.textContent = usrproName;
-			p.textContent = usrproDesc;
-			a.textContent = "Check Project";
-			a.href = usrprolink;
-			
-			usrProArry.push({
-				proName: usrproName,
-				proDesc: usrproDesc,
-				proLink: usrprolink
-			});
-
-			article.appendChild(h3);
-			article.appendChild(p);
-			article.appendChild(a);
-
-			usrProjects.appendChild(article);
-		}
 }
