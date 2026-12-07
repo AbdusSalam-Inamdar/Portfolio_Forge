@@ -126,6 +126,10 @@ btnAddPort.addEventListener("click", function(){
 		});
 		
 	secPort.appendChild(divPort_btn_h3);
+
+	const portForm = document.createElement("form");
+	portForm.id = "portForm";
+	secPort.appendChild(portForm);
 	
 	const divUserInfo = document.createElement("div");
 	divUserInfo.className = "card";
@@ -134,13 +138,13 @@ btnAddPort.addEventListener("click", function(){
 	addInput(divUserInfo, "About : ", "Enter something about yourself.....", 2);
 	addInput(divUserInfo, "Skills : ", "Enter your skills seperated by commas.....", 1);
 	
-	secPort.appendChild(divUserInfo);
+	portForm.appendChild(divUserInfo);
 
 //----------------- Porject Add Button -----------------
 
 	const btnAddPro = document.createElement("button");
 	btnAddPro.textContent = "Add Project";
-	secPort.appendChild(btnAddPro);
+	portForm.appendChild(btnAddPro);
 	
 	let proNum = 0;
 	btnAddPro.addEventListener("click",function(){
@@ -191,9 +195,8 @@ btnAddPort.addEventListener("click", function(){
 	
 	const divAllPro = document.createElement("article");
 	divAllPro.className = "div-all-projects";
-	secPort.appendChild(divAllPro);
-	
-	
+	portForm.appendChild(divAllPro);
+
 	const btnOpenPort = document.createElement("button");
 	btnOpenPort.id = "lnkPort";
 	btnOpenPort.textContent = "Open Portfolio";
