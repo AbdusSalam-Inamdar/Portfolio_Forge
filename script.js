@@ -18,19 +18,22 @@ document.addEventListener("DOMContentLoaded", async function(){
 		if(usrInfo.length > 0){
 			const usrPro = await DBgetPro(Number(usrInfo[0].usr_id));
 
-			if(usrPro.length > 0){
+			const usrArr = [usrInfo[0].usrName, usrInfo[0].usrAbout, usrInfo[0].usrSkills];
+
+			//if(usrPro.length > 0){
 
 				usrFound = true;
-
-				const usrArr = [usrInfo[0].usrName, usrInfo[0].usrAbout, usrInfo[0].usrSkills];
 
 				let proArr = [];
 				let ttlPro = 0;
 
-				usrPro.forEach((pro) => {
-					proArr.push(pro.proName, pro.proDesc, pro.proLink);
-					ttlPro++;
-				});
+				if(usrPro.length > 0){
+
+					usrPro.forEach((pro) => {
+						proArr.push(pro.proName, pro.proDesc, pro.proLink);
+						ttlPro++;
+					});
+				}
 
 				load_Port(usrArr, proArr, ttlPro);
 
@@ -40,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async function(){
 				document.getElementById("inptUsrPin").hidden = true;
 
 				return;
-			}
+			//}
 		}
 	}
 
@@ -384,6 +387,8 @@ console.log("Info is the following.........", usrInfo, ProInfo);
 		usrName.textContent = usrInfo[0];
 		usrCopyRight.textContent = "© " + usrInfo[0];
 		usrAbout.textContent = usrInfo[1];
+
+		
 		
 		usrSkills.innerHTML = "";
 		const allSkills = usrInfo[2].split(",").map(skill => skill.trim());
@@ -394,6 +399,8 @@ console.log("Info is the following.........", usrInfo, ProInfo);
 			usrSkills.appendChild(li);
 		}
 		
+		if(proNum === 0 ){ return; }
+
 		usrProjects.innerHTML = "";
 		let ProIndex = 0;
 		for(let i = 0 ; i < proNum ; i++){
