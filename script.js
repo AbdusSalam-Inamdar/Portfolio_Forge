@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async function(){
 
 	const params = new URLSearchParams(window.location.search);
 	const name = (params.get("Name")??"").trim();
-	const key = (params.get("Key")??"").trim();
+	const key = Number((params.get("Key")??"").trim());
 
 	let  usrFound = false;
 	
@@ -19,8 +19,6 @@ document.addEventListener("DOMContentLoaded", async function(){
 			const usrPro = await DBgetPro(Number(usrInfo[0].usr_id));
 
 			const usrArr = [usrInfo[0].usrName, usrInfo[0].usrAbout, usrInfo[0].usrSkills];
-
-			//if(usrPro.length > 0){
 
 				usrFound = true;
 
@@ -43,7 +41,6 @@ document.addEventListener("DOMContentLoaded", async function(){
 				document.getElementById("inptUsrPin").hidden = true;
 
 				return;
-			//}
 		}
 	}
 
@@ -126,10 +123,6 @@ btnAddPort.addEventListener("click", function(){
 		});
 		
 	secPort.appendChild(divPort_btn_h3);
-
-	const portForm = document.createElement("form");
-	portForm.id = "portForm";
-	secPort.appendChild(portForm);
 	
 	const divUserInfo = document.createElement("div");
 	divUserInfo.className = "card";
@@ -138,13 +131,13 @@ btnAddPort.addEventListener("click", function(){
 	addInput(divUserInfo, "About : ", "Enter something about yourself.....", 2);
 	addInput(divUserInfo, "Skills : ", "Enter your skills seperated by commas.....", 1);
 	
-	portForm.appendChild(divUserInfo);
+	secPort.appendChild(divUserInfo);
 
 //----------------- Porject Add Button -----------------
 
 	const btnAddPro = document.createElement("button");
 	btnAddPro.textContent = "Add Project";
-	portForm.appendChild(btnAddPro);
+	secPort.appendChild(btnAddPro);
 	
 	let proNum = 0;
 	btnAddPro.addEventListener("click",function(){
@@ -195,8 +188,9 @@ btnAddPort.addEventListener("click", function(){
 	
 	const divAllPro = document.createElement("article");
 	divAllPro.className = "div-all-projects";
-	portForm.appendChild(divAllPro);
-
+	secPort.appendChild(divAllPro);
+	
+	
 	const btnOpenPort = document.createElement("button");
 	btnOpenPort.id = "lnkPort";
 	btnOpenPort.textContent = "Open Portfolio";
