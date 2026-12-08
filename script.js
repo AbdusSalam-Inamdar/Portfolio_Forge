@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", async function(){
 //----------------------------------------------
 
 //----------------------- Input Maker Function -----------------------
-function addInput(toAppend, title, plcHldr, inptOrtxt){
+function addInput(toAppend, title, plcHldr, inptOrtxt, ReqOrNot){
 	const lblPro = document.createElement("label");
 	lblPro.textContent = title;
 	lblPro.style.marginTop = "15px";
@@ -67,10 +67,20 @@ function addInput(toAppend, title, plcHldr, inptOrtxt){
 
 	if(inptOrtxt === 1){
 		inptPro = document.createElement("input");
+
+		if(ReqOrNot === true){
+			inptPro.pattern = ".*\\S.*";	
+			inptPro.title = "Field cannot be empty or contain only spaces";
+		}
 	}
 	else if(inptOrtxt === 2){
 		inptPro = document.createElement("Textarea");
 		inptPro.rows = "4";
+	}
+
+	if(ReqOrNot === true){
+		inptPro.name = title;
+		inptPro.required = true;
 	}
 
 	if(inptOrtxt){
@@ -94,8 +104,8 @@ const btnAddPort = document.getElementById("btn-add-Portfolio");
 let portNum = 0;
 
 btnAddPort.addEventListener("click", function(){
-	const secPort = document.createElement("section");
-	secPort.className = "card";
+	const portForm = document.createElement("form");
+	portForm.className = "card";
 	
 	const divPort_btn_h3 = document.createElement("div");
 		divPort_btn_h3.style.display = "grid";
@@ -107,12 +117,13 @@ btnAddPort.addEventListener("click", function(){
 		divPort_btn_h3.appendChild(h3);
 		
 		const rmvPort = document.createElement("button");
+		rmvPort.type = "button";
 		rmvPort.textContent = "x";
 		rmvPort.className = "rmvButtons";
 		divPort_btn_h3.appendChild(rmvPort);
 		
 		rmvPort.addEventListener("click", function(){
-			secPort.remove();
+			portForm.remove();
 			portNum--;
 			
 			const allPortHeading = mainTag.querySelectorAll("section h3");
@@ -122,22 +133,23 @@ btnAddPort.addEventListener("click", function(){
 			}
 		});
 		
-	secPort.appendChild(divPort_btn_h3);
+	portForm.appendChild(divPort_btn_h3);
 	
 	const divUserInfo = document.createElement("div");
 	divUserInfo.className = "card";
 	
-	addInput(divUserInfo, "Name : ", "Enter your Name.....", 1);
-	addInput(divUserInfo, "About : ", "Enter something about yourself.....", 2);
-	addInput(divUserInfo, "Skills : ", "Enter your skills seperated by commas.....", 1);
+	addInput(divUserInfo, "Name : ", "Enter your Name.....", 1, true);
+	addInput(divUserInfo, "About : ", "Enter something about yourself.....", 2, true);
+	addInput(divUserInfo, "Skills : ", "Enter your skills seperated by commas.....", 1, true);
 	
-	secPort.appendChild(divUserInfo);
+	portForm.appendChild(divUserInfo);
 
 //----------------- Porject Add Button -----------------
 
 	const btnAddPro = document.createElement("button");
+	btnAddPro.type = "button";
 	btnAddPro.textContent = "Add Project";
-	secPort.appendChild(btnAddPro);
+	portForm.appendChild(btnAddPro);
 	
 	let proNum = 0;
 	btnAddPro.addEventListener("click",function(){
@@ -161,6 +173,7 @@ btnAddPort.addEventListener("click", function(){
 		divPro_btn_h3.appendChild(h3);
 		
 		const rmvPro = document.createElement("button");
+		rmvPro.type = "button";
 		rmvPro.textContent = "x";
 		rmvPro.className = "rmvButtons";
 		divPro_btn_h3.appendChild(rmvPro);
@@ -177,9 +190,19 @@ btnAddPort.addEventListener("click", function(){
 		});
 		
 		artl.appendChild(divPro_btn_h3);
+
+		let inptOrtxt = 1;
 		
 		for(let i=0; i<inptTitle.length; i++){
-			addInput(artl, inptTitle[i], inptPlcHldr[i], 1);
+			if(i === 0){
+				addInput(artl, inptTitle[i], inptPlcHldr[i], 1, true);
+			}
+			else if(i === 1){
+				addInput(artl, inptTitle[i], inptPlcHldr[i], 2, true);
+			}
+			else{
+				addInput(artl, inptTitle[i], inptPlcHldr[i], 1, false);
+			}
 		}
 		
 		divAllPro.appendChild(artl);
@@ -188,17 +211,20 @@ btnAddPort.addEventListener("click", function(){
 	
 	const divAllPro = document.createElement("article");
 	divAllPro.className = "div-all-projects";
-	secPort.appendChild(divAllPro);
+	portForm.appendChild(divAllPro);
 	
 	
 	const btnOpenPort = document.createElement("button");
+	btnOpenPort.type = "submit";
 	btnOpenPort.id = "lnkPort";
 	btnOpenPort.textContent = "Open Portfolio";
-	secPort.appendChild(btnOpenPort);
+	portForm.appendChild(btnOpenPort);
 	
 //------------------- Open Portfolio --------------
 	
-	btnOpenPort.addEventListener("click", function(){
+	portForm.addEventListener("submit", function(e){
+
+		e.preventDefault();
 		
 		usrProArry = allUserInfo = [];
 		linkGenOrNot = false;
@@ -292,8 +318,8 @@ btnAddPort.addEventListener("click", function(){
 		linkGenOrNot = true;
 	});
 	
-	mainTag.appendChild(secPort);
-	secPort.scrollIntoView({behavior: "smooth"});
+	mainTag.appendChild(portForm);
+	portForm.scrollIntoView({behavior: "smooth"});
 });
 
 const btnGenPage = document.getElementById("btnGenPage");
