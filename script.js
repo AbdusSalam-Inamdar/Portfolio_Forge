@@ -266,25 +266,29 @@ btnAddPort.addEventListener("click", function(){
 	}
 	
 	const div_bck_gen = document.getElementById("div_bck_gen");
+
+	const DivPin = document.getElementById("DivPin");
+	div_bck_gen.appendChild(DivPin);
+
 	const btnGenLink = document.createElement("button");
 		btnGenLink.id = "btnGenLink";
 		btnGenLink.textContent = "Generate Link";
-		div_bck_gen.appendChild(btnGenLink);
+		btnGenLink.type = "submit";
+
+		DivPin.appendChild(btnGenLink);
+		
 		
 	//Genrate Link Button	
 		
-	btnGenLink.addEventListener("click", async () => {
+	DivPin.addEventListener("submit", async function (e) {
+
+		e.preventDefault();
 		
 		const inptusrPin = document.getElementById("inptUsrPin");
 		
 		if(linkGenOrNot === true){
 			alert("Link Already Genrated!");
 			inptusrPin.Focus();
-			return;
-		}
-		
-		if(inptusrPin.value.trim() === ""){
-			alert("Please Key First!");
 			return;
 		}
 		
@@ -328,6 +332,7 @@ btnGenPage.addEventListener("click", function(){
 	document.getElementById("portGenrator").hidden = false;
 	document.getElementById("portfolio").hidden = true;
 });
+
 
 
 
