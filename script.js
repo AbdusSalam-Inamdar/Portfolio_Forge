@@ -16,9 +16,9 @@ document.addEventListener("DOMContentLoaded", async function(){
 		const usrInfo = await DBgetUsr(name, key);
 
 		if(usrInfo.length > 0){
-			const usrPro = await DBgetPro(Number(usrInfo[0].usr_id));
+			const usrPro = await DBgetPro(Number(usrInfo[0].id));
 
-			const usrArr = [usrInfo[0].usrName, usrInfo[0].usrAbout, usrInfo[0].usrSkills];
+			const usrArr = [usrInfo[0].name, usrInfo[0].about, usrInfo[0].skills];
 
 				usrFound = true;
 
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", async function(){
 				if(usrPro.length > 0){
 
 					usrPro.forEach((pro) => {
-						proArr.push(pro.proName, pro.proDesc, pro.proLink);
+						proArr.push(pro.name, pro.description, pro.link);
 						ttlPro++;
 					});
 				}
@@ -295,21 +295,21 @@ btnAddPort.addEventListener("click", function(){
 		url.searchParams.set("Key", Number(inptusrPin.value));
 		
 		const usrId = await dbModify({
-			table: "usrInfo",
+			table: "user_info",
 			data: {
-				usrName: allUserInfo[0].value,
-				usrAbout: allUserInfo[1].value,
-				usrSkills: allUserInfo[2].value,
-				usrPin: Number(inptusrPin.value)
+				name: allUserInfo[0].value,
+				about: allUserInfo[1].value,
+				skills: allUserInfo[2].value,
+				key: Number(inptusrPin.value)
 			}
 		});
 		
 		usrProArry.forEach((row) => {
-			row.usr_id = usrId;
+			row.user_info_id = usrId;
 		});
 		
 		await dbModify({
-			table: "usrProject",
+			table: "user_project",
 			data : usrProArry
 		});
 		
@@ -332,8 +332,8 @@ btnGenPage.addEventListener("click", function(){
 
 
 
-const spaURL = "https://xgxvpqzeeiilktsxjqqw.supabase.co";
-const spaAnonKey = "sb_publishable_kLxpLvo_fwc1JbHd-Jjksg_IbD1fueD";
+const spaURL = "https://yjkdlifreilgtmknmzdt.supabase.co";
+const spaAnonKey = "sb_publishable_vtLrTroGISNZ6nUcb3anmQ_N_txPjGf";//new anon
 const db = window.supabase.createClient(spaURL, spaAnonKey);
 
 async function dbModify(payload){
@@ -348,7 +348,7 @@ async function dbModify(payload){
 		if(error) throw error;
 		
 		console.log("Success :", result);
-		return result[0]?.usr_id;
+		return result[0]?.id;
 	}catch(err){
 		console.error(`DB Error : ${err.message}`);
 	}
@@ -362,10 +362,10 @@ async function DBgetUsr(Name, Key){
 	
 	try{
 		const {data: result, error} = await db
-		.from("usrInfo")
+		.from("user_info")
 		.select("*")
-		.ilike("usrName", safeName)
-		.eq("usrPin", Key);
+		.ilike("name", safeName)
+		.eq("key", Key);
 		
 		if(error) throw error;
 		if(!result || result.length === 0){ return [];}
@@ -382,9 +382,9 @@ async function DBgetPro(usrId){
 
 	try{
 		const {data: result, error} = await db
-		.from("usrProject")
+		.from("user_project")
 		.select("*")
-		.eq("usr_id", usrId);
+		.eq("user_info_id", usrId);
 		
 		if(error) throw error;
 		if(!result || result.length === 0){ return [];}
@@ -447,9 +447,9 @@ console.log("Info is the following.........", usrInfo, ProInfo);
 			a.href = usrprolink;
 			
 			usrProArry.push({
-				proName: usrproName,
-				proDesc: usrproDesc,
-				proLink: usrprolink
+				name: usrproName,
+				description: usrproDesc,
+				link: usrprolink
 			});
 
 			article.appendChild(h3);
